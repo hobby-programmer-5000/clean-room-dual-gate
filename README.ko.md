@@ -1,0 +1,79 @@
+# `clean-room-dual-gate` (v4.0 — 범용 모델 티어 아키텍처)
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.0_Model--Agnostic-10b981)](./skills/clean-room-dual-gate/SKILL.md)
+[![Cross-Vendor Verified](https://img.shields.io/badge/Verified-Gemini_4_%2B_Claude_5.5-6366f1)](#교차-벤더-3d-멀티모달-검증-결과-glass-keyboard)
+[![Co-authored with Gemini](https://img.shields.io/badge/Co--authored_with-Antigravity_%2F_Gemini-4285F4?logo=googlegemini&logoColor=white)](#contributors--역할-분담)
+
+**[English](./README.md)** · **[한국어](./README.ko.md)**
+
+**Google Gemini 4와 Anthropic Claude 5.5 두 프론티어 모델 군에서 모두 실측 검증된 범용 4단계 계층형 V-Model & Clean-Room Dual-Gate 에이전트 스킬(v4.0)**과 재사용 가능한 **멀티 프로바이더 Python 레퍼런스 하네스**입니다.
+
+특정 벤더의 임시 코드명(`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`Sonnet`/`Opus`) 대신 **범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**와 **작업 복잡도·결합도 분기(Step 0)**를 기준으로 역할을 배정하며, RunPod RTX 4090 기반 1,680프레임 Blender Cycles 3D + 실녹음 오디오 파이프라인(`Glass Keyboard`)에서 Claude 5.5 조합으로 **인간 코드 수정 0회(`Zero-Human`) `L1 PASS`**, API 총액 **`$20.72`**(원문 `$139.87` 대비 **`6.75×` 절감**)를 달성했습니다.
+
+---
+
+## 범용 능력 티어 매핑 (Model-Agnostic Tiers)
+
+| 범용 티어 | 역할 및 비용 특성 | 예시 매핑 (2026.12 기준) | 실측 적합 범위 및 능력 하한선 규칙 |
+| :--- | :--- | :--- | :--- |
+| **`T_FAST`** *(고속 / 저비용)* | 단위 코드, 중소 규모 앱, 병렬 벌크 분석 | Gemini `Hydrogen`/`Flash`, Claude `Haiku` *(경량)*, GPT-mini | `B1b` (`1–8`모듈), `B5` 배치 SQL 팬아웃, 계약 잠금 순수 Python 리팩토링(`N31-v2`). **능력 하한선 규칙:** `$0.10/M`급 초경량 모델(`T_MINI`, 예: `Haiku 5.5`)은 3D 셰이더·오디오 DSP에 투입하지 말고 Phase 2a를 `T_BUILDER`로 승격할 것. |
+| **`T_BUILDER`** *(주력 조립 / 통합)* | 멀티파일 통합, CAD/3D/DSP, 단일 `T2` 구현 | Gemini `Neon`/`Pro`, Claude `Sonnet`, GPT 주력 모델 | 결합도 높은 `Tier XL` 단일 빌더(`T2`), `N31-v2` `medium` 계약 아키텍트, **복합 3D/셰이더/DSP 파이프라인의 Phase 2a+2b**. |
+| **`T_FRONTIER`** *(설계 & 격리 심사관)* | 하향식 청사진, 적대적 프로브 감사, 복귀 계층 판정 | Gemini `Carbon`/`Argon`, Claude `Opus`/`Fable`, GPT-pro | **Phase 1 마스터 청사진 + SHA-256 계약 잠금**, **Phase 3 신규 컨텍스트 격리 읽기 전용 L1 Judge** + `L1/L2/L3` 복귀 계층 라우팅. |
+
+---
+
+## 설치 방법
+
+### 1. 독립 에이전트 스킬(`v4.0`) 설치
+
+```bash
+# 방법 A: Agent Skills CLI
+npx skills add hobby-programmer-5000/clean-room-dual-gate
+
+# 방법 B: 수동 복사 (Antigravity / Claude Code / Codex / Cursor)
+git clone https://github.com/hobby-programmer-5000/clean-room-dual-gate.git
+# skills/clean-room-dual-gate/ 폴더를 사용하는 에이전트 스킬 경로로 복사:
+#   ~/.gemini/config/skills/clean-room-dual-gate
+#   ~/.agents/skills/clean-room-dual-gate
+#   ~/.claude/skills/clean-room-dual-gate
+```
+
+### 2. 멀티 프로바이더 하네스 & 단위 테스트 실행
+
+```bash
+pip install -e ".[all]"
+python -X utf8 -B scripts/validate_skill.py
+python -X utf8 -B -m unittest discover -s tests -v
+```
+
+---
+
+## 교차 벤더 3D 멀티모달 검증 결과 (`Glass Keyboard`, RunPod RTX 4090)
+
+| 실행 회차 | 프로바이더 및 티어 구성 | API 비용 (캐시 적중률) | 최종 본 렌더 | 자율성 및 독립 호스트 감사 (`1080×1350 60fps BT.709`) |
+| :--- | :--- | :---: | :---: | :--- |
+| **`@MrTacticalX`** *(외부 기준선)* | Claude Fable 5.2 + 3× Opus 5.5 | **`$139.87`** | 총 `7h 02m` | 원문 기준선 (`lap_p95 41–111`). |
+| **Gemini 4 `v3`** *(2-Tier)* | `Neon` + 격리 `Carbon` | **`$7.72`** (`84.75%`, `84`콜) | `64.3m` (`64 spp`) | L2 피드백 1회 후 `L1 PASS (9/8/9/9/9)`; 사후 청취에서 스펙트로그램 단독 감사의 오디오 맹점 확인. |
+| **Gemini 4 `v4`** *(4단계 청취)* | `Carbon` (7곡 직접 청취) + `Hydrogen` + `Neon` + `Carbon` (`type="audio"`) | **`$28.54`** (`72.76%`, `215`콜) | `101.8m` (`64 spp`) | 오디오 `9/10` · 시즐 `9/10`(`2.65`) 자율 달성, **AgX `6/10` 정체** -> L2 시각 보정 (`mean lap_p95 19.22`). |
+| **Gemini 4 `v4.1`** *(`$0` API 보정)* | `v4` 28초 진단 기반 광학·구도 보정 | **`$0.00`** | `134.2m` (`96 spp` `CRF 13`) | **28/28초 전구간** 선명도 상승 (`mean lap_p95 19.22→24.92`, `t=19.5s 5.03×`), `-16.2 LUFS / -2.5 dBTP`, **`L2 PASS`**. |
+| **Claude 5.5 `v5`** *(Skill v4.0)* | `Opus 5.5` (Ph1/3) + `Haiku 5.5` (Iter 1–12, `$12.36`) -> **`Sonnet 5.5` 승격** (Iter 13–19, 인간 코드 수정 `0%`) | **`$20.72`** (**`91.54%`** 1h 캐시, `322`콜) | `76.4m` (`64 spp`) | **Zero-Human `L1 PASS` (Iter 19: `8/8/9/8/8/8`)!** AgX `6/10` 천장을 자율 돌파: **`1,680/1,680`f**, `22.98 Mbps`, **28초 평균 `lap_p95 = 41.99` (`min 24.93`, `max 80.31`)**, **`max_clip = 1.12%`**, `sizzle_d2 = 6.343`, 워터마크 대비 `18.36/18.89`, 오디오 **충돌 `0` · `-16.2 LUFS / -2.2 dBTP`** (**API 비용 `6.75×` 절감**). |
+
+전체 코드·데이터 벤치마크(`std_n3`, `Tier XL T3 n=3`, `N31-v2`, `H02-B5`, `OpenAnato`, `threejs-physics-studio`)와 API 가드레일은 [skills/clean-room-dual-gate/references/api-and-benchmark.md](./skills/clean-room-dual-gate/references/api-and-benchmark.md)에서 확인할 수 있습니다.
+
+---
+
+## Contributors & 역할 분담
+
+세부 역할 분담은 [CONTRIBUTORS.md](./CONTRIBUTORS.md)에도 정리되어 있습니다.
+
+| 기여자 (Contributor) | 역할 및 책임 범위 |
+| :--- | :--- |
+| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **프로젝트 오너 · 워크플로 아키텍트 · L2 최종 검수자** — Clean-Room Dual-Gate & 4단계 V-Model 연구 방향 수립, 특정 벤더 종속을 벗어난 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`) 일반화 요구, Gemini 4 + Claude 5.5 RunPod RTX 4090 교차 검증 및 예산/보안 거버넌스 지시, L2 감성·품질 검수 및 오픈소스 최종 승인. |
+| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI 공동 저자(Co-Author) · 하네스/검증 엔지니어** — `SKILL.md` v4.0 및 3개 도메인 레퍼런스 팩 작성, 멀티 프로바이더 하네스(`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`) 구현, `n=3` 파일럿 및 RunPod 교차 벤더 실험 실행, AgX 정량 텔레메트리·비오디오 3패널 프로브·단위 테스트·CI·문서화 구축. |
+
+---
+
+## 라이선스
+
+[MIT License](./LICENSE)에 따라 공개됩니다.
