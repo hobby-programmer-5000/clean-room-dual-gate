@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clean-room-dual-gate"
+version = "4.0.0"
+description = "Model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill and multi-provider reference harness (cross-vendor verified on Gemini 4 and Claude 5.5)."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "hobby-programmer-5000" },
+    { name = "Gemini (Antigravity)" },
+]
+dependencies = [
+    "pydantic>=2.7",
+    "Pillow>=10.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+claude = ["anthropic>=0.60"]
+gemini = ["google-genai>=3.7.0"]
+multimodal = ["scipy>=1.12"]
+all = ["anthropic>=0.60", "google-genai>=3.7.0", "scipy>=1.12"]
+
+[tool.setuptools.packages.find]
+include = ["harness*"]
