@@ -24,10 +24,12 @@ def validate_skill_dir(skill_root: pathlib.Path) -> list[str]:
         if not re.search(r"^description:\s*", fm, re.M):
             errors.append("SKILL.md frontmatter must declare `description:`.")
 
-    # Verify required universal capability tier tokens exist in SKILL.md
-    for token in ("T_FAST", "T_BUILDER", "T_FRONTIER"):
+    # Verify required universal capability tier & dual-mode tokens exist in SKILL.md
+    for token in ("T_FAST", "T_BUILDER", "T_FRONTIER", "Usage Mode", "API Mode", "Step 0a"):
         if token not in text:
-            errors.append(f"SKILL.md is missing required model-agnostic tier token `{token}`.")
+            errors.append(f"SKILL.md is missing required dual-mode / tier token `{token}`.")
+    if not (skill_root / "references" / "mode-usage.md").exists():
+        errors.append("Missing required Usage Mode reference pack: references/mode-usage.md")
 
     md_files = sorted(skill_root.rglob("*.md"))
     for md in md_files:

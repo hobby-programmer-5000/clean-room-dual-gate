@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "clean-room-dual-gate"
-version = "4.0.0"
-description = "Model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill and multi-provider reference harness (cross-vendor verified on Gemini 4 and Claude 5.5)."
+version = "4.1.0"
+description = "Dual-mode (Usage Mode & API Mode), model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill (v4.1) and multi-provider reference harness."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"

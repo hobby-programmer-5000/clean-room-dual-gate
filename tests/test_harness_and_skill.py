@@ -187,5 +187,58 @@ class TestSchemasAndLookdevProbes(unittest.TestCase):
             _ = rng
 
 
+class TestUsageModeCLITools(unittest.TestCase):
+    def test_contract_lock_verify_tamper_and_unlock(self) -> None:
+        from scripts.contract_lock import main as lock_main, verify_manifest
+
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            bp = root / "MASTER_BLUEPRINT.md"
+            ct = root / "MODULE_CONTRACTS.json"
+            mf = root / ".contract_lock.json"
+            bp.write_text("# Blueprint\n", encoding="utf-8")
+            ct.write_text('{"version": "1.0"}\n', encoding="utf-8")
+
+            # Lock with readonly flag
+            rc = lock_main(["lock", str(bp), str(ct), "--manifest", str(mf), "--readonly"])
+            self.assertEqual(rc, 0)
+            ok, errs = verify_manifest(mf)
+            self.assertTrue(ok, f"Expected intact manifest, got {errs}")
+
+            # Unlock, tamper with contract, and verify tamper detection fails cleanly
+            self.assertEqual(lock_main(["unlock", "--manifest", str(mf)]), 0)
+            ct.write_text('{"version": "tampered"}\n', encoding="utf-8")
+            rc_bad = lock_main(["verify", "--manifest", str(mf)])
+            self.assertEqual(rc_bad, 1)
+
+    def test_run_probes_cli_lookdev_pass_and_fail(self) -> None:
+        from scripts.run_probes import main as probes_main
+
+        with tempfile.TemporaryDirectory() as td:
+            ws = pathlib.Path(td)
+            (ws / "previews").mkdir()
+            (ws / "qa").mkdir()
+            for idx in range(1, 10):
+                img = np.zeros((320, 240, 3), dtype=np.uint8)
+                img[:, :] = (12, 16, 28)
+                if idx in (8, 9):
+                    img[80:220, 30:210] = (18, 120, 225)
+                    img[100:200, 120:210] = (135, 30, 220)
+                else:
+                    img[80:220, 30:210] = (95, 110, 130)
+                img[90:210:4, 40:200] = (190, 200, 210)
+                img[90:210, 40:200:4] = (20, 25, 35)
+                Image.fromarray(img).save(ws / "previews" / f"hero_{idx:02d}.png")
+            (ws / "qa" / "watermark_placement.json").write_text(
+                json.dumps({"safe_margin_pass": True}), encoding="utf-8"
+            )
+            self.assertEqual(probes_main(["lookdev", "--workspace", str(ws), "--json"]), 0)
+            self.assertTrue((ws / "qa" / "lookdev_metrics.json").exists())
+
+            # Blow out hero_01 -> CLI exits 1
+            Image.fromarray(np.full((320, 240, 3), 250, dtype=np.uint8)).save(ws / "previews" / "hero_01.png")
+            self.assertEqual(probes_main(["lookdev", "--workspace", str(ws), "--json"]), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
