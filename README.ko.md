@@ -1,4 +1,4 @@
-# `clean-room-dual-gate` (v4.0 — 범용 모델 티어 아키텍처)
+# `clean-room-dual-gate` (v4.0, 범용 모델 티어 아키텍처)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.0_Model--Agnostic-10b981)](./skills/clean-room-dual-gate/SKILL.md)
@@ -9,7 +9,7 @@
 
 **Google Gemini 4와 Anthropic Claude 5.5 두 프론티어 모델 군에서 모두 실측 검증된 범용 4단계 계층형 V-Model & Clean-Room Dual-Gate 에이전트 스킬(v4.0)**과 재사용 가능한 **멀티 프로바이더 Python 레퍼런스 하네스**입니다.
 
-특정 벤더의 임시 코드명(`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`Sonnet`/`Opus`) 대신 **범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**와 **작업 복잡도·결합도 분기(Step 0)**를 기준으로 역할을 배정하며, RunPod RTX 4090 기반 1,680프레임 Blender Cycles 3D + 실녹음 오디오 파이프라인(`Glass Keyboard`)에서 Claude 5.5 조합으로 **인간 코드 수정 0회(`Zero-Human`) `L1 PASS`**, API 총액 **`$20.72`**(원문 `$139.87` 대비 **`6.75×` 절감**)를 달성했습니다.
+특정 벤더의 임시 코드명(`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`Sonnet`/`Opus`) 대신 **범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**와 **작업 복잡도·결합도 분기(Step 0)**를 기준으로 역할을 배정합니다. RunPod RTX 4090 기반 1,680프레임 Blender Cycles 3D + 실녹음 오디오 파이프라인(`Glass Keyboard`)에서는 Claude 5.5 조합으로 **인간 코드 수정 0회(`Zero-Human`) `L1 PASS`**와 API 총액 **`$20.72`**(원문 `$139.87` 대비 **`6.75×` 절감**)를 달성했습니다.
 
 ---
 
@@ -69,22 +69,24 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 | 기여자 (Contributor) | 역할 및 책임 범위 |
 | :--- | :--- |
-| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **프로젝트 오너 · 워크플로 아키텍트 · L2 최종 검수자** — Clean-Room Dual-Gate & 4단계 V-Model 연구 방향 수립, 특정 벤더 종속을 벗어난 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`) 일반화 요구, Gemini 4 + Claude 5.5 RunPod RTX 4090 교차 검증 및 예산/보안 거버넌스 지시, L2 감성·품질 검수 및 오픈소스 최종 승인. |
-| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI 공동 저자(Co-Author) · 하네스/검증 엔지니어** — `SKILL.md` v4.0 및 3개 도메인 레퍼런스 팩 작성, 멀티 프로바이더 하네스(`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`) 구현, `n=3` 파일럿 및 RunPod 교차 벤더 실험 실행, AgX 정량 텔레메트리·비오디오 3패널 프로브·단위 테스트·CI·문서화 구축. |
+| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **프로젝트 오너 · 워크플로 아키텍트 · L2 최종 검수자.** Clean-Room Dual-Gate & 4단계 V-Model 연구 방향을 수립하고 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`) 일반화를 주도했습니다. Gemini 4 + Claude 5.5 RunPod RTX 4090 교차 검증, API 예산·보안 거버넌스, L2 감성·품질 검수 및 오픈소스 최종 승인을 맡았습니다. |
+| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI 공동 저자(Co-Author) · 하네스/검증 엔지니어.** `SKILL.md` v4.0과 3개 도메인 레퍼런스 팩을 작성했습니다. 멀티 프로바이더 하네스(`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`) 구현, `n=3` 파일럿 및 RunPod 실험 실행, AgX 텔레메트리·3패널 음향 프로브·단위 테스트·CI·문서화를 맡았습니다. |
 
 ---
 
 ## 감사의 글 & 영감 (Acknowledgments & Inspiration)
 
-이 아키텍처와 벤치마크는 두 가지 명확한 착상과 가설에서 출발했습니다.
+이 아키텍처와 벤치마크는 두 가지 착상과 가설에서 출발했습니다.
 
-1. **조립식 컴퓨터의 설계(생산자) vs. 조립(소비자) 비유 (아키텍처 원형):** 생산자는 완제품 청사진에서 파츠·단위 부품으로 **하향식(Top-Down) 설계**를 하고, 고객은 단위 부품에서 파츠·완제품으로 **상향식(Bottom-Up) 조립**을 합니다. 이 구조를 다중 티어 AI에 그대로 적용한 뒤, 편향을 막기 위해 대화 맥락이 완전히 끊긴 신규 읽기 전용 AI 상사(`L1 Gate`)가 1차 승인하고 최종적으로 사람(`L2 Gate`)이 2차 승인하는 4단계 V-Model & Clean-Room Dual-Gate를 설계했습니다. 이후 특정 모델 세대가 바뀌어도 유지되도록 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)로 일반화했습니다.
-2. **실전 비용·시간 효율성 검증 가설 (`@MrTacticalX` X 포스트):** 합성 코드 벤치마크 밖에서도 이 구조가 실제로 효율적인지 입증하기 위해, 공개된 3D 커뮤니티 쇼케이스를 검증 대상으로 삼아 단순하고 명확한 가설을 세웠습니다. *"우리 아키텍처가 정말 효율적이라면, 이미 명세가 주어진 해당 레퍼런스를 우리 스킬로 처음부터 구현할 때 원문(`7시간 2분 · $139.87`)보다 비용도 훨씬 적게 들고 시간도 단축되어야 한다."*
-   - **`@MrTacticalX` — "Glass Keyboard" 원문 쇼케이스:** https://x.com/MrTacticalX/status/2121671659371585638 (Claude Fable 5.2 + Opus 5.5 3개 에이전트, RTX 4090, `7시간 2분 · $139.87` API).
-   - **`@MrTacticalX` — 2장 프롬프트 원문 스레드:** https://x.com/MrTacticalX/status/2121675876177723500 (Gemini 4 및 Claude 5.5 백지 통제 실험에 원문 그대로 사용; API 비용 `6.75×–18.13×` 절감 및 Claude 5.5 무개입 `L1 PASS` `$20.72` 실측으로 가설 검증).
-3. **오픈 라이선스 에셋 및 동반 작업:**
-   - **미디어 에셋:** [Poly Haven](https://polyhaven.com) (CC0 스튜디오 `.exr` HDRI), [Freesound](https://freesound.org) (CC0 기계식 스위치·유리·금속 실녹음 및 Solar01의 CC0 *"Minimal Techno Beats 1.WAV"*), [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 후보 음원).
-   - **동반 기술 아티클 및 실전 이식:** Gemini `v4.1`·Claude `v5` 비교 재생 영상과 전체 실측 기록은 [기술 아티클](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/)에 공개되어 있으며, 실전 웹앱 이식은 [open-anato](https://github.com/hobby-programmer-5000/open-anato)와 [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio) 저장소에서 확인할 수 있습니다.
+1. **조립식 컴퓨터의 설계(생산자) vs. 조립(소비자) 비유 (아키텍처 원형):** 생산자는 완제품 청사진에서 파츠·단위 부품으로 **하향식(Top-Down) 설계**를 하고, 고객은 단위 부품에서 파츠·완제품으로 **상향식(Bottom-Up) 조립**을 합니다. 이 구조를 다중 티어 AI에 적용하고, 편향을 차단하는 신규 읽기 전용 AI 심사관(`L1 Gate`)의 1차 승인과 사람(`L2 Gate`)의 2차 승인을 더해 4단계 V-Model & Clean-Room Dual-Gate를 만들었습니다. 모델 세대가 바뀌어도 유지되도록 역할은 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)로 일반화했습니다.
+2. **실전 비용·시간 효율성 검증 가설 (`@MrTacticalX` X 포스트):** 합성 코드 벤치마크 밖에서도 이 구조가 효율적인지 확인하기 위해 공개 3D 커뮤니티 쇼케이스로 직접 가설을 세웠습니다. *"우리 아키텍처가 정말 효율적이라면, 이미 명세가 주어진 해당 레퍼런스를 우리 스킬로 처음부터 구현할 때 원문(`7시간 2분 · $139.87`)보다 비용도 훨씬 적게 들고 시간도 단축되어야 한다."*
+   - **"Glass Keyboard" 원문 쇼케이스 (`@MrTacticalX`):** https://x.com/MrTacticalX/status/2121671659371585638 (Claude Fable 5.2 + Opus 5.5 3개 에이전트, RTX 4090, `7시간 2분 · $139.87` API).
+   - **2장 프롬프트 원문 스레드 (`@MrTacticalX`):** https://x.com/MrTacticalX/status/2121675876177723500 (Gemini 4 및 Claude 5.5 백지 통제 실험에 원문 그대로 사용. API 비용 `6.75×–18.13×` 절감 및 Claude 5.5 무개입 `L1 PASS` `$20.72` 실측).
+
+**오픈 라이선스 에셋 및 동반 작업:**
+
+- **미디어 에셋:** [Poly Haven](https://polyhaven.com) (CC0 스튜디오 `.exr` HDRI, [`studio_small_09`](https://polyhaven.com/a/studio_small_09) 포함), [Freesound](https://freesound.org) (CC0 기계식 스위치·유리·금속 실녹음 및 Solar01의 CC0 [*"Minimal Techno Beats 1.WAV"*](https://freesound.org/s/671819/)), [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 후보 음원).
+- **동반 기술 아티클 및 실전 이식:** Gemini `v4.1`·Claude `v5` 비교 재생 영상과 전체 실측 기록은 [기술 아티클](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/)에 공개되어 있으며, 실전 웹앱 이식은 [open-anato](https://github.com/hobby-programmer-5000/open-anato)와 [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio) 저장소에서 확인할 수 있습니다.
 
 ---
 

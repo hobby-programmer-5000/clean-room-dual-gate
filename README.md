@@ -1,4 +1,4 @@
-# `clean-room-dual-gate` (v4.0 — Model-Agnostic)
+# `clean-room-dual-gate` (v4.0, Model-Agnostic)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 [![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.0_Model--Agnostic-10b981)](./skills/clean-room-dual-gate/SKILL.md)
@@ -7,7 +7,7 @@
 
 **[English](./README.md)** · **[한국어](./README.ko.md)**
 
-An empirically calibrated, **model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill (v4.0)** plus a reusable **multi-provider Python reference harness** (Anthropic Claude 5.x Messages API + Google Gemini 4 Interactions API) — verified across **both Google Gemini 4 and Anthropic Claude 5.5**, including a **zero-human `L1 PASS`** on a full 1,680-frame Blender Cycles 3D + real-Foley video pipeline at **`$20.72`** API spend (**`6.75×` cheaper** than the `$139.87` reference baseline).
+A **model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill (v4.0)** paired with a reusable **multi-provider Python reference harness** (Anthropic Claude 5.x Messages API and Google Gemini 4 Interactions API). Cross-vendor benchmarks cover **both Google Gemini 4 and Anthropic Claude 5.5**, including a **zero-human `L1 PASS`** on a 1,680-frame Blender Cycles 3D + real-Foley video pipeline at **`$20.72`** API spend (**`6.75×` cheaper** than the `$139.87` reference baseline).
 
 ---
 
@@ -17,7 +17,7 @@ Frontier model lineups turn over quickly (`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`S
 
 | Universal Tier | Role & Cost Profile | Example Mappings (Dec 2026) | Empirical Fit & Capability-Floor Rule |
 | :--- | :--- | :--- | :--- |
-| **`T_FAST`** *(Speed / Economy)* | Fast low-cost executor for atomic code, simple apps, and parallel bulk fan-out | Gemini `Hydrogen`/`Flash`, Claude `Haiku` *(light)*, GPT-mini | `B1b` (`1–8` modules), `B5` batched SQL/DW fan-out, contract-locked pure-Python refactors (`N31-v2`). **Capability-Floor Rule:** Do NOT put ultra-light `$0.10/M` mini tiers (`T_MINI`, e.g., `Haiku 5.5`) on complex 3D shaders or audio DSP — promote Phase 2a to `T_BUILDER`. |
+| **`T_FAST`** *(Speed / Economy)* | Fast low-cost executor for atomic code, simple apps, and parallel bulk fan-out | Gemini `Hydrogen`/`Flash`, Claude `Haiku` *(light)*, GPT-mini | `B1b` (`1–8` modules), `B5` batched SQL/DW fan-out, contract-locked pure-Python refactors (`N31-v2`). **Capability-Floor Rule:** Do NOT put ultra-light `$0.10/M` mini tiers (`T_MINI`, e.g., `Haiku 5.5`) on complex 3D shaders or audio DSP. Promote Phase 2a to `T_BUILDER`. |
 | **`T_BUILDER`** *(Primary Integrator)* | Strong mid-high workhorse for multi-file integration, CAD/3D/DSP, and unified `T2` builds | Gemini `Neon`/`Pro`, Claude `Sonnet`, GPT flagship workhorse | `T2` unified builder on tightly-coupled `Tier XL` codebases, `N31-v2` `medium`-effort contract architect, **Phase 2a+2b complex 3D/shader/DSP pipelines**. |
 | **`T_FRONTIER`** *(Architect & Isolated Judge)* | Highest-reasoning flagship for top-down specs, adversarial probes, and rollback routing | Gemini `Carbon`/`Argon`, Claude `Opus`/`Fable`, GPT-pro | **Phase 1 Master Blueprint + SHA-256 contract lock**, **Phase 3 brand-new isolated Read-Only L1 Judge** with executable/visual/acoustic probes + `L1/L2/L3` Rollback Depth. |
 
@@ -143,8 +143,8 @@ See [CONTRIBUTORS.md](./CONTRIBUTORS.md) for full details.
 
 | Contributor | Role & Responsibilities |
 | :--- | :--- |
-| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **Project Owner, Workflow Architect & L2 Executive Reviewer** — Conceived the Clean-Room Dual-Gate & 4-Phase V-Model research agenda; mandated the model-agnostic capability-tier generalization (`T_FAST` / `T_BUILDER` / `T_FRONTIER`); directed the cross-vendor Gemini 4 + Claude 5.5 RunPod RTX 4090 validation protocol, API budget governance, key-handling security hygiene, L2 sensory reviews, and final open-source sign-off. |
-| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI Co-Author & Harness / Verification Engineer** — Authored `SKILL.md` v4.0 and the 3 progressive-disclosure reference packs; implemented the multi-provider harness (`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`); ran `n=3` pilots and RunPod multimodal evaluations; engineered deterministic AgX look-dev telemetry, capability-driven audio probes, unit tests, CI, and documentation. |
+| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **Project Owner, Workflow Architect & L2 Executive Reviewer.** Conceived the Clean-Room Dual-Gate & 4-Phase V-Model research agenda and mandated the model-agnostic capability-tier generalization (`T_FAST` / `T_BUILDER` / `T_FRONTIER`). Directed the cross-vendor Gemini 4 + Claude 5.5 RunPod RTX 4090 validation protocol, API budget governance, key-handling hygiene, L2 sensory reviews, and final open-source sign-off. |
+| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI Co-Author & Harness / Verification Engineer.** Authored `SKILL.md` v4.0 and the 3 progressive-disclosure reference packs. Implemented the multi-provider harness (`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`), ran `n=3` pilots and RunPod multimodal evaluations, and built the AgX look-dev telemetry, capability-driven audio probes, unit tests, CI, and documentation. |
 
 ---
 
@@ -152,13 +152,15 @@ See [CONTRIBUTORS.md](./CONTRIBUTORS.md) for full details.
 
 This architecture and benchmark suite grew out of two concrete ideas:
 
-1. **Custom-PC Design vs. Assembly Analogy (Core Architecture Origin):** A manufacturer designs **top-down** (finished-product blueprint → subsystems → atomic parts), while a customer builds **bottom-up** (atomic parts → subsystems → finished product). Applying that split to multi-tier AI agents—followed by a brand-new, context-isolated AI manager audit (`L1 Gate`, read-only to prevent confirmation bias) before human executive approval (`L2 Gate`)—formed the 4-Phase V-Model & Clean-Room Dual-Gate workflow, later generalized into vendor-agnostic capability tiers (`T_FAST` / `T_BUILDER` / `T_FRONTIER`) so it outlives any single model generation.
-2. **Real-World Cost & Time Efficiency Hypothesis (`@MrTacticalX` on X):** To test whether the workflow genuinely beats ad-hoc multi-agent setups outside synthetic code benchmarks, we adopted a public community 3D showcase as a concrete hypothesis test: *if our architecture is truly efficient, reproducing the same specification from scratch with our skill should require substantially less API spend and wall-clock time than the `$139.87 / 7h 02m` reference run.*
-   - **`@MrTacticalX` — Original "Glass Keyboard" Showcase:** https://x.com/MrTacticalX/status/2121671659371585638 (Claude Fable 5.2 + 3× Opus 5.5 on RTX 4090, `7h 02m`, `$139.87` API).
-   - **`@MrTacticalX` — Verbatim 2-Image Prompt Thread:** https://x.com/MrTacticalX/status/2121675876177723500 (exact specification reused word-for-word for our clean-slate Gemini 4 and Claude 5.5 evaluations, confirming `6.75×–18.13×` lower API spend and a zero-human `L1 PASS` at `$20.72` on Claude 5.5).
-3. **Open-Licensed Benchmark Media & Companion Work:**
-   - **Media Assets:** [Poly Haven](https://polyhaven.com) (CC0 studio `.exr` HDRIs), [Freesound](https://freesound.org) (CC0 mechanical/glass Foley recordings and Solar01's CC0 *"Minimal Techno Beats 1.WAV"*), and [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 audition tracks).
-   - **Companion Write-Up & Production Transfers:** Full empirical report with side-by-side playable videos at [hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/), plus production transfers in [open-anato](https://github.com/hobby-programmer-5000/open-anato) and [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio).
+1. **Custom-PC Design vs. Assembly Analogy (Core Architecture Origin):** A manufacturer designs **top-down** (finished-product blueprint → subsystems → atomic parts), while a customer builds **bottom-up** (atomic parts → subsystems → finished product). Applying that split to multi-tier AI agents, then adding a brand-new, context-isolated AI manager audit (`L1 Gate`, read-only to avoid confirmation bias) before human executive approval (`L2 Gate`), formed the 4-Phase V-Model & Clean-Room Dual-Gate workflow. We later generalized the roles into vendor-agnostic capability tiers (`T_FAST` / `T_BUILDER` / `T_FRONTIER`) so the workflow outlives any single model generation.
+2. **Real-World Cost & Time Efficiency Hypothesis (`@MrTacticalX` on X):** Outside synthetic code benchmarks, we used a public community 3D showcase to test a direct hypothesis: *if our architecture is efficient, reproducing the same specification from scratch with our skill should require less API spend and wall-clock time than the `$139.87 / 7h 02m` reference run.*
+   - **Original "Glass Keyboard" Showcase (`@MrTacticalX`):** https://x.com/MrTacticalX/status/2121671659371585638 (Claude Fable 5.2 + 3× Opus 5.5 on RTX 4090, `7h 02m`, `$139.87` API).
+   - **Verbatim 2-Image Prompt Thread (`@MrTacticalX`):** https://x.com/MrTacticalX/status/2121675876177723500 (reused word-for-word for our clean-slate Gemini 4 and Claude 5.5 evaluations, confirming `6.75×–18.13×` lower API spend and a zero-human `L1 PASS` at `$20.72` on Claude 5.5).
+
+**Open-Licensed Media & Companion Work:**
+
+- **Media Assets:** [Poly Haven](https://polyhaven.com) (CC0 studio `.exr` HDRIs, including [`studio_small_09`](https://polyhaven.com/a/studio_small_09)), [Freesound](https://freesound.org) (CC0 mechanical/glass Foley recordings and Solar01's CC0 [*"Minimal Techno Beats 1.WAV"*](https://freesound.org/s/671819/)), and [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 audition tracks).
+- **Companion Write-Up & Production Transfers:** Full empirical report with side-by-side playable videos at [hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/), plus production transfers in [open-anato](https://github.com/hobby-programmer-5000/open-anato) and [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio).
 
 ---
 
