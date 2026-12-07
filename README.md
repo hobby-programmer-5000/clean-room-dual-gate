@@ -150,12 +150,15 @@ See [CONTRIBUTORS.md](./CONTRIBUTORS.md) for full details.
 
 ## Acknowledgments & Inspiration
 
-The multimodal 3D benchmark and controlled cross-vendor replication (`Glass Keyboard` `v3`/`v4`/`v4.1`/`v5`) were directly inspired by a public community showcase on X (formerly Twitter):
+This architecture and benchmark suite grew out of two concrete ideas:
 
-- **`@MrTacticalX` (Original "Glass Keyboard" Showcase):** https://x.com/MrTacticalX/status/2121671659371585638 — Hyper-realistic Blender Cycles vertical video produced autonomously with Claude Fable 5.2 + 3× Opus 5.5 (`7h 02m`, `$139.87` API on RTX 4090), serving as our external quality and cost baseline.
-- **`@MrTacticalX` (Verbatim 2-Image Specification Prompt):** https://x.com/MrTacticalX/status/2121675876177723500 — Full written specification prompt shared in the follow-up thread and reused word-for-word as our clean-slate controlled benchmark contract across Gemini 4 and Claude 5.5.
-- **Open-Licensed Benchmark Media:** [Poly Haven](https://polyhaven.com) (CC0 studio `.exr` HDRIs), [Freesound](https://freesound.org) (CC0 mechanical/glass Foley recordings and Solar01's CC0 *"Minimal Techno Beats 1.WAV"*), and [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 music audition candidates).
-- **Companion Write-Up & Production Transfers:** Full empirical benchmark report with playable side-by-side videos at [hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/), alongside live WebGL transfers in [open-anato](https://github.com/hobby-programmer-5000/open-anato) and [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio).
+1. **Custom-PC Design vs. Assembly Analogy (Core Architecture Origin):** A manufacturer designs **top-down** (finished-product blueprint → subsystems → atomic parts), while a customer builds **bottom-up** (atomic parts → subsystems → finished product). Applying that split to multi-tier AI agents—followed by a brand-new, context-isolated AI manager audit (`L1 Gate`, read-only to prevent confirmation bias) before human executive approval (`L2 Gate`)—formed the 4-Phase V-Model & Clean-Room Dual-Gate workflow, later generalized into vendor-agnostic capability tiers (`T_FAST` / `T_BUILDER` / `T_FRONTIER`) so it outlives any single model generation.
+2. **Real-World Cost & Time Efficiency Hypothesis (`@MrTacticalX` on X):** To test whether the workflow genuinely beats ad-hoc multi-agent setups outside synthetic code benchmarks, we adopted a public community 3D showcase as a concrete hypothesis test: *if our architecture is truly efficient, reproducing the same specification from scratch with our skill should require substantially less API spend and wall-clock time than the `$139.87 / 7h 02m` reference run.*
+   - **`@MrTacticalX` — Original "Glass Keyboard" Showcase:** https://x.com/MrTacticalX/status/2121671659371585638 (Claude Fable 5.2 + 3× Opus 5.5 on RTX 4090, `7h 02m`, `$139.87` API).
+   - **`@MrTacticalX` — Verbatim 2-Image Prompt Thread:** https://x.com/MrTacticalX/status/2121675876177723500 (exact specification reused word-for-word for our clean-slate Gemini 4 and Claude 5.5 evaluations, confirming `6.75×–18.13×` lower API spend and a zero-human `L1 PASS` at `$20.72` on Claude 5.5).
+3. **Open-Licensed Benchmark Media & Companion Work:**
+   - **Media Assets:** [Poly Haven](https://polyhaven.com) (CC0 studio `.exr` HDRIs), [Freesound](https://freesound.org) (CC0 mechanical/glass Foley recordings and Solar01's CC0 *"Minimal Techno Beats 1.WAV"*), and [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 audition tracks).
+   - **Companion Write-Up & Production Transfers:** Full empirical report with side-by-side playable videos at [hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/), plus production transfers in [open-anato](https://github.com/hobby-programmer-5000/open-anato) and [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio).
 
 ---
 
