@@ -25,7 +25,7 @@
 
 | Benchmark Run | Provider & Tier Mapping | API Cost (Cache Hit) | GPU Cost & Render Time | Autonomy & Final Quality (`1080x1350 60fps BT.709`) |
 | :--- | :--- | :---: | :---: | :--- |
-| **`@MrTacticalX`** *(External Baseline)* | Claude Fable 5.2 + 3x Opus 5.5 | **`$139.87`** | RTX 4090 (`7h 02m` total) | Reference quality (`lap_p95 41–111`). |
+| **[`@MrTacticalX`](https://x.com/MrTacticalX/status/2121671659371585638)** *([Prompt](https://x.com/MrTacticalX/status/2121675876177723500))* | Claude Fable 5.2 + 3x Opus 5.5 | **`$139.87`** | RTX 4090 (`7h 02m` total) | Reference quality (`lap_p95 41–111`). |
 | **Gemini 4 `v3`** *(Clean 2-Tier)* | `Neon` + isolated `Carbon` (spectrogram-only) | **`$7.72`** (`84.75%`, `84` calls) | `$2.86` (`64.3m` `64 spp`) | 1x human L2 intervention -> `L1 PASS (9/8/9/9/9)`, `13.23x` cheaper all-in (`$10.58`), `3.14x` faster (`2h 14m`); post-hoc audio audit exposed 5-screw collision blind spot. |
 | **Gemini 4 `v4`** *(4-Phase Audio)* | `Carbon` Ph1 (7-track ear audition) -> `Hydrogen` Ph2a -> `Neon` Ph2b -> `Carbon` Ph3 (`type="audio"`) | **`$28.54`** (`72.76%`, `215` calls) | `$5.70` (`101.8m` `64 spp`) | Autonomous Iter 1–7 hit `9/10` direct-listening audio (`0` collisions, `-16.2 LUFS`), `9/10` anti-sizzle (`sizzle_d2=2.65`, `-84.6%`), `9/10` CAD, plateaued at **`6/10` AgX look-dev** -> Phase 4 L2 polish (`$0` API) -> `L2 PASS` (`mean lap_p95 19.22`). |
 | **Gemini 4 `v4.1`** *(Zero-API Polish)* | Human/subscription 28s `1 fps` optical & framing polish on `v4` | **`$0.00`** | `$2.54` (`134.2m` `96 spp` `CRF 13`) | Encoded MP4 sharper on **28/28s** (`mean lap_p95 19.22->24.92`, `t=19.5s 5.03x`), `sizzle_d2=2.553`, `wm_pass=True`, `0/1,680` glitches, `-16.2 LUFS / -2.5 dBTP`. |

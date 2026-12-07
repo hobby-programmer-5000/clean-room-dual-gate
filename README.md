@@ -98,7 +98,7 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 | Benchmark Run | Provider & Tier Mapping | API Spend (Cache Hit) | Final `64–96 spp` Render | Autonomy & Independent Host Audit (`1080×1350 60fps BT.709`) |
 | :--- | :--- | :---: | :---: | :--- |
-| **`@MrTacticalX`** *(Reference)* | Claude Fable 5.2 + 3× Opus 5.5 | **`$139.87`** | `7h 02m` total | Reference quality (`lap_p95 41–111`). |
+| **[`@MrTacticalX`](https://x.com/MrTacticalX/status/2121671659371585638)** *([Prompt](https://x.com/MrTacticalX/status/2121675876177723500))* | Claude Fable 5.2 + 3× Opus 5.5 | **`$139.87`** | `7h 02m` total | Reference quality (`lap_p95 41–111`). |
 | **Gemini 4 `v3`** *(2-Tier)* | `Neon` + isolated `Carbon` | **`$7.72`** (`84.75%`, `84` calls) | `64.3m` (`64 spp`) | 1× L2 feedback -> `L1 PASS (9/8/9/9/9)`; post-hoc ear check exposed spectrogram-only audio blind spot. |
 | **Gemini 4 `v4`** *(4-Phase Audio)* | `Carbon` (ear audition) + `Hydrogen` + `Neon` + `Carbon` (`type="audio"`) | **`$28.54`** (`72.76%`, `215` calls) | `101.8m` (`64 spp`) | Autonomous `9/10` audio (`0` collisions, `-16.2 LUFS`) & `9/10` sizzle (`2.65`), plateaued at **`6/10` AgX** -> L2 polish (`mean lap_p95 19.22`). |
 | **Gemini 4 `v4.1`** *(`$0` API Polish)* | Human-directed 28s optical & framing polish on `v4` | **`$0.00`** | `134.2m` (`96 spp` `CRF 13`) | Sharper on **28/28s** (`mean lap_p95 19.22→24.92`, `t=19.5s 5.03×`), `-16.2 LUFS / -2.5 dBTP`, **`L2 PASS`**. |
@@ -145,6 +145,17 @@ See [CONTRIBUTORS.md](./CONTRIBUTORS.md) for full details.
 | :--- | :--- |
 | <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **Project Owner, Workflow Architect & L2 Executive Reviewer** — Conceived the Clean-Room Dual-Gate & 4-Phase V-Model research agenda; mandated the model-agnostic capability-tier generalization (`T_FAST` / `T_BUILDER` / `T_FRONTIER`); directed the cross-vendor Gemini 4 + Claude 5.5 RunPod RTX 4090 validation protocol, API budget governance, key-handling security hygiene, L2 sensory reviews, and final open-source sign-off. |
 | <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI Co-Author & Harness / Verification Engineer** — Authored `SKILL.md` v4.0 and the 3 progressive-disclosure reference packs; implemented the multi-provider harness (`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`); ran `n=3` pilots and RunPod multimodal evaluations; engineered deterministic AgX look-dev telemetry, capability-driven audio probes, unit tests, CI, and documentation. |
+
+---
+
+## Acknowledgments & Inspiration
+
+The multimodal 3D benchmark and controlled cross-vendor replication (`Glass Keyboard` `v3`/`v4`/`v4.1`/`v5`) were directly inspired by a public community showcase on X (formerly Twitter):
+
+- **`@MrTacticalX` (Original "Glass Keyboard" Showcase):** https://x.com/MrTacticalX/status/2121671659371585638 — Hyper-realistic Blender Cycles vertical video produced autonomously with Claude Fable 5.2 + 3× Opus 5.5 (`7h 02m`, `$139.87` API on RTX 4090), serving as our external quality and cost baseline.
+- **`@MrTacticalX` (Verbatim 2-Image Specification Prompt):** https://x.com/MrTacticalX/status/2121675876177723500 — Full written specification prompt shared in the follow-up thread and reused word-for-word as our clean-slate controlled benchmark contract across Gemini 4 and Claude 5.5.
+- **Open-Licensed Benchmark Media:** [Poly Haven](https://polyhaven.com) (CC0 studio `.exr` HDRIs), [Freesound](https://freesound.org) (CC0 mechanical/glass Foley recordings and Solar01's CC0 *"Minimal Techno Beats 1.WAV"*), and [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 music audition candidates).
+- **Companion Write-Up & Production Transfers:** Full empirical benchmark report with playable side-by-side videos at [hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/), alongside live WebGL transfers in [open-anato](https://github.com/hobby-programmer-5000/open-anato) and [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio).
 
 ---
 

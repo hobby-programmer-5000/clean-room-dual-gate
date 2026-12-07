@@ -53,7 +53,7 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 | 실행 회차 | 프로바이더 및 티어 구성 | API 비용 (캐시 적중률) | 최종 본 렌더 | 자율성 및 독립 호스트 감사 (`1080×1350 60fps BT.709`) |
 | :--- | :--- | :---: | :---: | :--- |
-| **`@MrTacticalX`** *(외부 기준선)* | Claude Fable 5.2 + 3× Opus 5.5 | **`$139.87`** | 총 `7h 02m` | 원문 기준선 (`lap_p95 41–111`). |
+| **[`@MrTacticalX`](https://x.com/MrTacticalX/status/2121671659371585638)** *([프롬프트 원문](https://x.com/MrTacticalX/status/2121675876177723500))* | Claude Fable 5.2 + 3× Opus 5.5 | **`$139.87`** | 총 `7h 02m` | 원문 기준선 (`lap_p95 41–111`). |
 | **Gemini 4 `v3`** *(2-Tier)* | `Neon` + 격리 `Carbon` | **`$7.72`** (`84.75%`, `84`콜) | `64.3m` (`64 spp`) | L2 피드백 1회 후 `L1 PASS (9/8/9/9/9)`; 사후 청취에서 스펙트로그램 단독 감사의 오디오 맹점 확인. |
 | **Gemini 4 `v4`** *(4단계 청취)* | `Carbon` (7곡 직접 청취) + `Hydrogen` + `Neon` + `Carbon` (`type="audio"`) | **`$28.54`** (`72.76%`, `215`콜) | `101.8m` (`64 spp`) | 오디오 `9/10` · 시즐 `9/10`(`2.65`) 자율 달성, **AgX `6/10` 정체** -> L2 시각 보정 (`mean lap_p95 19.22`). |
 | **Gemini 4 `v4.1`** *(`$0` API 보정)* | `v4` 28초 진단 기반 광학·구도 보정 | **`$0.00`** | `134.2m` (`96 spp` `CRF 13`) | **28/28초 전구간** 선명도 상승 (`mean lap_p95 19.22→24.92`, `t=19.5s 5.03×`), `-16.2 LUFS / -2.5 dBTP`, **`L2 PASS`**. |
@@ -71,6 +71,17 @@ python -X utf8 -B -m unittest discover -s tests -v
 | :--- | :--- |
 | <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **프로젝트 오너 · 워크플로 아키텍트 · L2 최종 검수자** — Clean-Room Dual-Gate & 4단계 V-Model 연구 방향 수립, 특정 벤더 종속을 벗어난 범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`) 일반화 요구, Gemini 4 + Claude 5.5 RunPod RTX 4090 교차 검증 및 예산/보안 거버넌스 지시, L2 감성·품질 검수 및 오픈소스 최종 승인. |
 | <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI 공동 저자(Co-Author) · 하네스/검증 엔지니어** — `SKILL.md` v4.0 및 3개 도메인 레퍼런스 팩 작성, 멀티 프로바이더 하네스(`claude_client.py`, `gemini_client.py`, `probes_multimodal.py`, `sandbox.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`) 구현, `n=3` 파일럿 및 RunPod 교차 벤더 실험 실행, AgX 정량 텔레메트리·비오디오 3패널 프로브·단위 테스트·CI·문서화 구축. |
+
+---
+
+## 감사의 글 & 영감 (Acknowledgments & Inspiration)
+
+3D 멀티모달 통제 벤치마크(`Glass Keyboard` `v3`/`v4`/`v4.1`/`v5`)는 X(구 Twitter)에 공개된 아래 커뮤니티 포스트에서 직접 영감을 받아 동일 명세 기준으로 재현·비교했습니다.
+
+- **`@MrTacticalX` ("Glass Keyboard" 원문 쇼케이스):** https://x.com/MrTacticalX/status/2121671659371585638 — Claude Fable 5.2 + Opus 5.5 3개 에이전트로 RTX 4090에서 `7시간 2분 · $139.87`에 제작된 Blender Cycles 3D 영상으로, 이번 교차 벤더 실험의 외부 기준선입니다.
+- **`@MrTacticalX` (2장 프롬프트 원문 스레드):** https://x.com/MrTacticalX/status/2121675876177723500 — 답글 스레드에 이미지 2장으로 공개된 전체 명세 프롬프트로, Gemini 4 및 Claude 5.5 백지 통제 실험에 원문 그대로 사용했습니다.
+- **오픈 라이선스 벤치마크 에셋:** [Poly Haven](https://polyhaven.com) (CC0 스튜디오 `.exr` HDRI), [Freesound](https://freesound.org) (CC0 기계식 스위치·유리·금속 실녹음 및 Solar01의 CC0 *"Minimal Techno Beats 1.WAV"*), [Incompetech / Kevin MacLeod](https://incompetech.com) (CC BY 4.0 후보 음원).
+- **동반 기술 아티클 및 실전 이식 프로젝트:** Gemini `v4.1`·Claude `v5` 비교 재생 영상과 전체 실험 기록은 [기술 아티클](https://hobby-programmer-5000.github.io/articles/gemini4-multi-agent-pilots/)에서 볼 수 있으며, 웹앱 실전 이식 결과는 [open-anato](https://github.com/hobby-programmer-5000/open-anato)와 [threejs-physics-studio](https://github.com/hobby-programmer-5000/threejs-physics-studio) 저장소에 공개되어 있습니다.
 
 ---
 
