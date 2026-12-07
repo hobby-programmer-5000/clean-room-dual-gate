@@ -1,0 +1,8 @@
+# Contributors & Role Division
+
+This repository separates human architectural governance, benchmark budgeting, and final L2 executive judgment from AI specification, multi-provider harness implementation, and empirical verification engineering.
+
+| Contributor | Role | Responsibilities |
+| :--- | :--- | :--- |
+| <img src="https://avatars.githubusercontent.com/u/350819703?v=4&s=24" width="20" height="20" valign="middle" /> **[@hobby-programmer-5000](https://github.com/hobby-programmer-5000)** | **Project Owner, Workflow Architect & L2 Executive Reviewer** | Conceived the Clean-Room Dual-Gate & 4-Phase V-Model research program; drove the shift from vendor-specific model codenames to universal capability tiers (`T_FAST` / `T_BUILDER` / `T_FRONTIER`); directed the cross-vendor Gemini 4 vs. Claude 5.5 RunPod RTX 4090 validation protocol, API budget governance, security key-handling policy, L2 sensory reviews, and final open-source sign-off. |
+| <img src="https://avatars.githubusercontent.com/u/189421977?v=4&s=24" width="20" height="20" valign="middle" /> **Antigravity / Gemini ([@gemini-code-assist-user](https://github.com/gemini-code-assist-user))** | **AI Co-Author & Harness / Verification Engineer** | Authored the `clean-room-dual-gate` v4.0 skill and progressive-disclosure reference packs; implemented the multi-provider harness (`claude_client.py`, `gemini_client.py`, `sandbox.py`, `probes_multimodal.py`, `schemas.py`, `prompts_agnostic.py`, `run_multimodal_v5.py`); executed cross-vendor `n=3` pilots and RunPod multimodal evaluations; engineered the AgX look-dev telemetry, capability-driven audio gate, unit tests, and repository documentation. |
