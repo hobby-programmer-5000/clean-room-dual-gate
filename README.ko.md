@@ -1,15 +1,26 @@
-# `clean-room-dual-gate` (v4.0, 범용 모델 티어 아키텍처)
+# `clean-room-dual-gate` (v4.1, 듀얼 모드 & 범용 모델 티어)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.0_Model--Agnostic-10b981)](./skills/clean-room-dual-gate/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.1_Dual--Mode-10b981)](./skills/clean-room-dual-gate/SKILL.md)
 [![Cross-Vendor Verified](https://img.shields.io/badge/Verified-Gemini_4_%2B_Claude_5.5-6366f1)](#교차-벤더-3d-멀티모달-검증-결과-glass-keyboard)
 [![Co-authored with Gemini](https://img.shields.io/badge/Co--authored_with-Antigravity_%2F_Gemini-4285F4?logo=googlegemini&logoColor=white)](#contributors--역할-분담)
 
 **[English](./README.md)** · **[한국어](./README.ko.md)**
 
-**Google Gemini 4와 Anthropic Claude 5.5 두 프론티어 모델 군에서 모두 실측 검증된 범용 4단계 계층형 V-Model & Clean-Room Dual-Gate 에이전트 스킬(v4.0)**과 재사용 가능한 **멀티 프로바이더 Python 레퍼런스 하네스**입니다.
+**Google Gemini 4와 Anthropic Claude 5.5에서 모두 실측 검증된 듀얼 모드(`Usage Mode` · `API Mode`) 4단계 계층형 V-Model & Clean-Room Dual-Gate 에이전트 스킬(v4.1)**입니다. 구독형 코딩 에이전트에서 추가 API 과금 없이 쓰는 **무의존성 CLI 프로브(`Usage Mode`)**와, 종량제 자동화 벤치마크용 **멀티 프로바이더 Python 하네스(`API Mode`)**를 함께 제공합니다.
 
-특정 벤더의 임시 코드명(`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`Sonnet`/`Opus`) 대신 **범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**와 **작업 복잡도·결합도 분기(Step 0)**를 기준으로 역할을 배정합니다. RunPod RTX 4090 기반 1,680프레임 Blender Cycles 3D + 실녹음 오디오 파이프라인(`Glass Keyboard`)에서는 Claude 5.5 조합으로 **인간 코드 수정 0회(`Zero-Human`) `L1 PASS`**와 API 총액 **`$20.72`**(원문 `$139.87` 대비 **`6.75×` 절감**)를 달성했습니다.
+특정 벤더의 임시 코드명(`Hydrogen`/`Neon`/`Carbon`, `Haiku`/`Sonnet`/`Opus`) 대신 **범용 능력 티어(`T_FAST` / `T_BUILDER` / `T_FRONTIER`)**와 **작업 복잡도·결합도 분기(Step 0b)**를 기준으로 역할을 배정합니다. 구독 `Usage Mode`에서는 추가 API `$0`으로 `OpenAnato`, `threejs-physics-studio`, `C16`, `Glass Keyboard v4.1`을 완주했고, 종량제 `API Mode`에서는 RunPod RTX 4090 기반 1,680프레임 Blender Cycles 3D + 실녹음 오디오 파이프라인(`Glass Keyboard`)을 Claude 5.5 조합으로 **인간 코드 수정 0회(`Zero-Human`) `L1 PASS`**, API 총액 **`$20.72`**(원문 `$139.87` 대비 **`6.75×` 절감**)로 통과했습니다.
+
+---
+
+## 두 가지 실행 모드: `Usage Mode` vs. `API Mode`
+
+스킬을 호출하면 **Step 0a**에서 먼저 사용자에게 **`Usage Mode`와 `API Mode` 중 어느 쪽으로 진행할지 질문**하고(프롬프트에 이미 명시된 경우 바로 진행), 선택한 모드의 전용 레퍼런스 팩만 불러옵니다.
+
+| 실행 모드 | 추천 상황 | 핵심 작동 방식 및 가드레일 |
+| :--- | :--- | :--- |
+| **`Usage Mode`** *(구독 사용량 전용 · `$0` 추가 API)* | **Antigravity, Claude Code, Codex, Cursor** 등 구독형 IDE/CLI 일상 작업 (`OpenAnato`, `threejs-physics-studio`, `C16`, `Glass Keyboard v4.1`) | 호스트 네이티브 서브에이전트 티어(`T_FAST`/`T_BUILDER`/`T_FRONTIER`) 사용, 쓰기 권한 없는 **신규 격리 서브에이전트**로 Clean-Room L1 심사, 롤링 쿼터 보호를 위해 자율 L1 상한 **`Max 2–3회`**, `90초+` 렌더/빌드는 채팅 밖 독립 스크립트(`.ps1`/`.sh`)로 분리(폴링 금지), SDK 없는 로컬 CLI(`scripts/contract_lock.py`, `scripts/run_probes.py`) 실행. 상세: [references/mode-usage.md](./skills/clean-room-dual-gate/references/mode-usage.md). |
+| **`API Mode`** *(종량제 SDK · 자동화 하네스)* | 무인 야간 반복 루프, 재현 가능한 `n=3` 비용·분산 벤치마크(`std_n3`, `N31-v2`, `H02-B5`), 헤드리스 RunPod GPU 파이프라인(`Glass Keyboard v3/v4/v5`) | 멀티 프로바이더 Python 하네스(`harness/claude_client.py`, `harness/gemini_client.py`)로 단계별 `model_id` 명시, 코드 수준 `isolated_session=True` + `allow_write=False`, `5m`/`1h` 프롬프트 캐싱(`91.5%+` 적중), `BudgetTracker` USD 하드캡, `Max 5–12회` 자동 복귀 루프 실행. 상세: [references/api-and-benchmark.md](./skills/clean-room-dual-gate/references/api-and-benchmark.md). |
 
 ---
 
@@ -23,9 +34,9 @@
 
 ---
 
-## 설치 방법
+## 설치 및 빠른 시작
 
-### 1. 독립 에이전트 스킬(`v4.0`) 설치
+### 1. 독립 에이전트 스킬(`v4.1`) 설치
 
 ```bash
 # 방법 A: Agent Skills CLI
@@ -39,7 +50,20 @@ git clone https://github.com/hobby-programmer-5000/clean-room-dual-gate.git
 #   ~/.claude/skills/clean-room-dual-gate
 ```
 
-### 2. 멀티 프로바이더 하네스 & 단위 테스트 실행
+### 2. Usage Mode 빠른 시작 (`$0` 추가 API · API SDK 설치 불필요)
+
+```bash
+# Phase 1 계약 파일 SHA-256 잠금 (Python 3.10+ 표준 라이브러리 전용)
+python -X utf8 -B scripts/contract_lock.py lock MASTER_BLUEPRINT.md MODULE_CONTRACTS.json --readonly
+
+# Phase 3 읽기 전용 Clean-Room 서브에이전트 심사 전 무결성 검증
+python -X utf8 -B scripts/contract_lock.py verify
+
+# 선택: API SDK 없이 정량 AgX 룩데브 / 3패널 음향 프로브 로컬 실행
+python -X utf8 -B scripts/run_probes.py lookdev --workspace ./my_scene --json
+```
+
+### 3. API Mode 빠른 시작 (멀티 프로바이더 하네스 & 단위 테스트)
 
 ```bash
 pip install -e ".[all]"

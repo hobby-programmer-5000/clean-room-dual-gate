@@ -1,4 +1,8 @@
-# Model-Agnostic Clean-Room Dual-Gate (v4.0) — Cross-Vendor Benchmarks & API Guardrails
+# Execution Pack: `API Mode` Guardrails & Cross-Vendor Benchmarks (v4.1)
+
+Use this pack alongside `SKILL.md` when the user chooses **`API Mode`** (pay-per-token programmatic
+SDK execution via Anthropic Messages API or Google Gemini Interactions API), or when checking the
+full cross-vendor empirical benchmark tables.
 
 ## 1. Code & Data Benchmarks (Gemini 4 Standard Paid Tier, `medium` effort)
 

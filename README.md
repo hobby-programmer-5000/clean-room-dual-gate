@@ -1,13 +1,24 @@
-# `clean-room-dual-gate` (v4.0, Model-Agnostic)
+# `clean-room-dual-gate` (v4.1, Dual-Mode & Model-Agnostic)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.0_Model--Agnostic-10b981)](./skills/clean-room-dual-gate/SKILL.md)
+[![Agent Skill](https://img.shields.io/badge/Agent_Skill-v4.1_Dual--Mode-10b981)](./skills/clean-room-dual-gate/SKILL.md)
 [![Cross-Vendor Verified](https://img.shields.io/badge/Verified-Gemini_4_%2B_Claude_5.5-6366f1)](#cross-vendor-multimodal-3d-results-glass-keyboard)
 [![Co-authored with Gemini](https://img.shields.io/badge/Co--authored_with-Antigravity_%2F_Gemini-4285F4?logo=googlegemini&logoColor=white)](#contributors--role-division)
 
 **[English](./README.md)** · **[한국어](./README.ko.md)**
 
-A **model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill (v4.0)** paired with a reusable **multi-provider Python reference harness** (Anthropic Claude 5.x Messages API and Google Gemini 4 Interactions API). Cross-vendor benchmarks cover **both Google Gemini 4 and Anthropic Claude 5.5**, including a **zero-human `L1 PASS`** on a 1,680-frame Blender Cycles 3D + real-Foley video pipeline at **`$20.72`** API spend (**`6.75×` cheaper** than the `$139.87` reference baseline).
+A **dual-mode, model-agnostic 4-Phase Hierarchical V-Model & Clean-Room Dual-Gate Agent Skill (v4.1)** paired with **zero-SDK CLI tools for subscription agents (`Usage Mode`)** and a reusable **multi-provider Python reference harness (`API Mode`)** for Anthropic Claude 5.x and Google Gemini 4. Cross-vendor benchmarks cover **both Google Gemini 4 and Anthropic Claude 5.5**, including `$0`-API subscription transfers (`OpenAnato`, `threejs-physics-studio`, `C16`, `Glass Keyboard v4.1`) and a **zero-human `L1 PASS`** on a 1,680-frame Blender Cycles 3D + real-Foley video pipeline at **`$20.72`** API spend (**`6.75×` cheaper** than the `$139.87` reference baseline).
+
+---
+
+## Two Execution Modes: `Usage Mode` vs. `API Mode`
+
+At **Step 0a**, the skill asks whether you want to run in **`Usage Mode`** or **`API Mode`** (unless you already specified one in your prompt) and loads only the matching playbook:
+
+| Mode | Best For | Mechanics & Budget Guardrails |
+| :--- | :--- | :--- |
+| **`Usage Mode`** *(Subscription Quota · `$0` Extra API)* | Interactive engineering inside **Antigravity, Claude Code, Codex, or Cursor** (`OpenAnato`, `threejs-physics-studio`, `C16`, `Glass Keyboard v4.1`) | Uses native subagent tiers (`T_FAST` / `T_BUILDER` / `T_FRONTIER`), spawns a fresh **read-only subagent** for Clean-Room L1, caps autonomous L1 rounds at **`Max 2–3`** to protect rolling 5h/weekly quotas, detaches `>=90s` renders/builds to standalone `.ps1`/`.sh` scripts (zero polling wakeups), and runs zero-SDK local CLI probes (`scripts/contract_lock.py`, `scripts/run_probes.py`). See [references/mode-usage.md](./skills/clean-room-dual-gate/references/mode-usage.md). |
+| **`API Mode`** *(Pay-Per-Token SDK & Harness)* | Automated overnight loops, reproducible `n=3` cost/variance benchmarks (`std_n3`, `N31-v2`, `H02-B5`), or headless RunPod GPU jobs (`Glass Keyboard v3/v4/v5`) | Runs the multi-provider Python harness (`harness/claude_client.py`, `harness/gemini_client.py`) with explicit per-tier `model_id`, programmatic `isolated_session=True` + `allow_write=False`, `5m`/`1h` prompt caching (`91.5%+` hit), `BudgetTracker` hard USD caps, and `Max 5–12` automated L1 rollback rounds. See [references/api-and-benchmark.md](./skills/clean-room-dual-gate/references/api-and-benchmark.md). |
 
 ---
 
@@ -52,9 +63,9 @@ flowchart TD
 
 ---
 
-## Installation
+## Installation & Quickstart
 
-### 1. Install the Standalone Agent Skill (`v4.0`)
+### 1. Install the Standalone Agent Skill (`v4.1`)
 
 ```bash
 # Option A: Install via Agent Skills CLI
@@ -68,7 +79,20 @@ git clone https://github.com/hobby-programmer-5000/clean-room-dual-gate.git
 #   ~/.claude/skills/clean-room-dual-gate
 ```
 
-### 2. Install the Multi-Provider Reference Harness (Optional)
+### 2. Usage Mode Quickstart (`$0` Extra API, Zero API SDK Required)
+
+```bash
+# Lock Phase 1 contracts with SHA-256 (Python 3.10+ standard library only)
+python -X utf8 -B scripts/contract_lock.py lock MASTER_BLUEPRINT.md MODULE_CONTRACTS.json --readonly
+
+# Verify immutability before Phase 3 Clean-Room read-only subagent review
+python -X utf8 -B scripts/contract_lock.py verify
+
+# Optional: run deterministic visual/audio QA probes locally (requires pillow/numpy/scipy)
+python -X utf8 -B scripts/run_probes.py lookdev --workspace ./my_scene --json
+```
+
+### 3. API Mode Quickstart (Multi-Provider Reference Harness)
 
 ```bash
 pip install -e ".[claude,multimodal]"   # Anthropic Claude 5.x + AgX/Audio probes
@@ -110,13 +134,14 @@ python -X utf8 -B -m unittest discover -s tests -v
 
 ```text
 clean-room-dual-gate/
-├── skills/clean-room-dual-gate/       # Standalone v4.0 Agent Skill
-│   ├── SKILL.md                       # Step 0 router, universal tiers & 4-Phase protocol
+├── skills/clean-room-dual-gate/       # Standalone v4.1 Dual-Mode Agent Skill
+│   ├── SKILL.md                       # Step 0a mode gate (Usage/API), Step 0b router & 4-Phase protocol
 │   └── references/
-│       ├── api-and-benchmark.md       # Claude 5.x & Gemini 4 API guardrails + cross-vendor tables
+│       ├── mode-usage.md              # Usage Mode playbook (subscription quota, read-only subagents, detached compute)
+│       ├── api-and-benchmark.md       # API Mode guardrails (Claude 5.x / Gemini 4) + cross-vendor tables
 │       ├── domain-3d-multimodal.md    # Cycles AgX telemetry, 15f sizzle & capability-driven audio gate
 │       └── domain-webgl-ui.md         # Dual-track WebGL/UI audit & dual-viewport live browser QA
-├── harness/                           # Reusable multi-provider Python harness
+├── harness/                           # Reusable multi-provider Python harness (API Mode)
 │   ├── claude_client.py               # Anthropic Messages API (adaptive thinking, 1h cache, Decimal pricing)
 │   ├── gemini_client.py               # Gemini Interactions API (native audio, background polling)
 │   ├── probes_multimodal.py           # AgX look-dev telemetry + acoustic profiler + 3-panel PNG probe
@@ -124,10 +149,12 @@ clean-room-dual-gate/
 │   ├── schemas.py                     # Pydantic v2 structured reports & L1/L2/L3 rollback schema
 │   └── prompts_agnostic.py            # Model-agnostic 4-Phase & Clean-Room prompts
 ├── scripts/
-│   ├── validate_skill.py              # Deterministic frontmatter & link validator
-│   └── run_multimodal_v5.py           # End-to-end multimodal 4-Phase reference orchestrator
+│   ├── contract_lock.py               # Zero-dep stdlib SHA-256 contract lock & tamper verifier (Usage & API)
+│   ├── run_probes.py                  # Zero-API-SDK CLI runner for lookdev & 3-panel audio probes (Usage & API)
+│   ├── validate_skill.py              # Deterministic frontmatter, dual-mode & link validator
+│   └── run_multimodal_v5.py           # End-to-end multimodal 4-Phase reference orchestrator (API Mode)
 ├── tests/
-│   └── test_harness_and_skill.py      # Zero-network unit tests (pricing, isolation, probes, skill)
+│   └── test_harness_and_skill.py      # Zero-network unit tests (pricing, isolation, probes, CLI locks, skill)
 ├── .github/workflows/ci.yml           # Linux / Windows / macOS CI (Python 3.10 & 3.12)
 ├── CONTRIBUTORS.md                    # Explicit human–AI role division
 ├── LICENSE                            # MIT License
